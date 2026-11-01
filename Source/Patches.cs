@@ -138,38 +138,11 @@ internal class Patches
     }
 
     // ==================================================================================================
-    // This patch is used to add a binding to know whether the player is not accessing other loot
-    // container inventories with some exceptions like workstations. This is used in the xml file to make
-    // the QuickStack and QuickRestock icons visible only when the player inventory is open.
-    // ==================================================================================================
-
-    [HarmonyPatch(typeof(XUiC_BackpackWindow), "GetBindingValueInternal")]
-    private class QS_6
-    {
-        public static void Postfix(ref bool __result, XUiC_BackpackWindow __instance, ref string value, string bindingName)
-        {
-            try
-            {
-                if (!__result && bindingName == "notlootingorvehiclestorage")
-                {
-                    IInventory inventory;
-                    value = (!__instance.TryGetMoveDestinationInventory(out inventory)).ToString();
-                    __result = true;
-                }
-            }
-            catch (Exception e)
-            {
-                QuickStack.LogException(e);
-            }
-        }
-    }
-
-    // ==================================================================================================
     // This patch is used to add hotkeys for QuickStack and QuickRestock.
     // ==================================================================================================
 
     [HarmonyPatch(typeof(EntityPlayerLocal), "Update")]
-    private class QS_7
+    private class QS_6
     {
         public static void Postfix()
         {
@@ -210,7 +183,7 @@ internal class Patches
     // ==================================================================================================
 
     [HarmonyPatch(typeof(LockManager), "LockResponseLocal")]
-    private class QS_8
+    private class QS_7
     {
         public static void Postfix(LockManager __instance)
         {
@@ -247,7 +220,7 @@ internal class Patches
     // ==================================================================================================
 
     [HarmonyPatch(typeof(LockManager), "UnlockResponseLocal")]
-    private class QS_9
+    private class QS_8
     {
         public static void Postfix()
         {
@@ -260,7 +233,7 @@ internal class Patches
     // ==================================================================================================
 
     [HarmonyPatch(typeof(XUiC_LootWindowGroup), "OpenLooting")]
-    private class QS_10
+    private class QS_9
     {
         public static bool Prefix()
         {
@@ -273,7 +246,7 @@ internal class Patches
     // ==================================================================================================
 
     [HarmonyPatch(typeof(GUIWindowManager), "CloseAllOpenModalWindows", new Type[] { typeof(GUIWindow), typeof(bool) })]
-    private class QS_11
+    private class QS_10
     {
         public static bool Prefix()
         {
@@ -286,7 +259,7 @@ internal class Patches
     // ==================================================================================================
 
     [HarmonyPatch(typeof(LockManager), "LockRequestServer")]
-    private class QS_12
+    private class QS_11
     {
         public static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> instructions)
         {
